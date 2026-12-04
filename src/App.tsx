@@ -336,27 +336,17 @@ function Footer({ hideTagline = false, pureBlack = false }: { hideTagline?: bool
 }
 
 export default function App() {
-  const isMatrixPreview =
-    typeof window !== 'undefined' &&
-    window.location.pathname.replace(/\/+$/, '') === '/preview-matrix-trail';
+  if (typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/preview-matrix-trail') {
+    window.history.replaceState(null, '', '/');
+  }
 
   return (
     <>
-      <Navbar pureBlack={isMatrixPreview} />
+      <Navbar pureBlack />
       <main>
-        {isMatrixPreview ? (
-          <MatrixTrailHeroPreview />
-        ) : (
-          <>
-            <Hero />
-            <World />
-            <Resources />
-            <Ecosystem />
-            <FinalCta />
-          </>
-        )}
+        <MatrixTrailHeroPreview />
       </main>
-      <Footer hideTagline={isMatrixPreview} pureBlack={isMatrixPreview} />
+      <Footer hideTagline pureBlack />
     </>
   );
 }
