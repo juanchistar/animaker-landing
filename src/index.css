@@ -1,0 +1,108 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-night-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(95,227,255,.12), transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(167,139,250,.12), transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(247,168,216,.08), transparent 50%);
+}
+
+@layer components {
+  .container-x { @apply mx-auto max-w-7xl px-5 sm:px-8; }
+  .glass { @apply rounded-2xl border border-white/10 bg-night-800/60 backdrop-blur-md; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold text-night-950
+      bg-gradient-to-r from-cyan-glow via-violetx to-sakura shadow-glow transition hover:brightness-110 hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold text-slate-100
+      border border-white/15 bg-white/5 transition hover:bg-white/10 hover:border-cyan-glow/50;
+  }
+  .text-grad { @apply bg-gradient-to-r from-cyan-glow via-violetx to-sakura bg-clip-text text-transparent; }
+  .nav-link {
+    @apply relative inline-block py-1 font-display text-xs font-semibold uppercase tracking-[0.16em] text-slate-200
+      transition-all duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left
+      after:scale-x-0 after:rounded-full after:bg-gradient-to-r after:from-cyan-glow after:via-violetx after:to-sakura
+      after:transition-transform after:duration-200 hover:bg-gradient-to-r hover:from-cyan-glow hover:via-violetx
+      hover:to-sakura hover:bg-clip-text hover:text-transparent hover:after:scale-x-100
+      focus-visible:bg-gradient-to-r focus-visible:from-cyan-glow focus-visible:via-violetx focus-visible:to-sakura
+      focus-visible:bg-clip-text focus-visible:text-transparent focus-visible:after:scale-x-100 focus-visible:outline-none;
+  }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.25em] text-cyan-glow; }
+  .h2 { @apply font-display text-3xl sm:text-4xl font-extrabold text-white; }
+}
+
+
+html, body { overflow-x: clip; }
+
+.logo-blend {
+  mix-blend-mode: screen;
+  filter: contrast(1.38) brightness(.86);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 72%);
+}
+
+/* ---------- Logo assembly (always runs; intentionally ignores prefers-reduced-motion) ---------- */
+.logo-full {
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 72%);
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  animation: logo-emerge 1.2s cubic-bezier(.2,.8,.2,1) .1s forwards;
+}
+@keyframes logo-emerge {
+  0%   { opacity: 0; transform: scale(.82); filter: blur(8px) brightness(1.8); }
+  65%  { opacity: 1; transform: scale(1.03); filter: blur(1px) brightness(1.1); }
+  100% { opacity: 1; transform: scale(1); filter: contrast(1.38) brightness(.86); }
+}
+.logo-flash {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.55), rgba(95,227,255,.35) 18%, transparent 45%);
+  opacity: 0; animation: logo-flash 1s ease-out 0s forwards;
+}
+@keyframes logo-flash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Loading line under ANIMAKER (logo underline ≈ x 37–66%, y 84.5%) ---------- */
+.logo-loader {
+  position: absolute; left: 36%; width: 31%; top: 83.6%; height: max(4px, 1%);
+  border-radius: 999px; overflow: visible;
+  background: linear-gradient(90deg, rgba(95,227,255,.18), rgba(167,139,250,.18), rgba(247,168,216,.18));
+  box-shadow: 0 0 8px rgba(95,227,255,.25);
+}
+.logo-loader-fill {
+  position: absolute; inset: 0; border-radius: inherit; transform-origin: left center;
+  background: linear-gradient(90deg, #5fe3ff, #a78bfa 55%, #f7a8d8);
+  box-shadow: 0 0 12px rgba(95,227,255,.95), 0 0 24px rgba(247,168,216,.6);
+  animation: logo-load 1.6s cubic-bezier(.6,.05,.3,1) .2s both, logo-pulse 1.6s ease-in-out 1.8s infinite;
+}
+@keyframes logo-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes logo-pulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.6) saturate(1.3); } }
+.logo-loader-dot { /* glowing point travelling along the line, forever */
+  position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 999px; background: #fff;
+  box-shadow: 0 0 8px 3px #5fe3ff, 0 0 18px 6px rgba(247,168,216,.8);
+  animation: logo-dot 1.8s ease-in-out .2s infinite;
+}
+@keyframes logo-dot {
+  0%   { left: 0%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ---------- Subtle 4s periodic letter flip/recompose for /preview-matrix-trail navbar ---------- */
+.nav-brand-char {
+  display: inline-block;
+  will-change: transform;
+  animation: nav-brand-spin 4s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+@keyframes nav-brand-spin {
+  0%, 74%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  82% { transform: translateY(-2px) rotate(10deg) scale(1.06); }
+  90% { transform: translateY(1px) rotate(-6deg) scale(0.97); }
+}
