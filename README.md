@@ -1,51 +1,49 @@
-# AniMaker Landing — play.blockmaker.xyz
+# AniMaker — Landing Page
 
-Landing page for **AniMaker**, the persistent anime 3D strategy game on Soneium (BlockMaker ecosystem).
-Stack: **Vite + React + TypeScript + Tailwind CSS**. EN by default with ES/EN switcher (saved in localStorage).
+Official landing page for **AniMaker**, the Web3 anime-inspired gaming experience within the **BlockMaker** ecosystem on **Soneium**. It showcases the game concept, design documentation, promo video view, and early-access call to action.
 
-## Run locally
-Requires Node 18+.
+**Live:** https://play.blockmaker.xyz
+
+## Tech Stack
+
+- **Framework:** React 18, TypeScript, Vite 5
+- **Styling:** Tailwind CSS 3, PostCSS, Autoprefixer
+- **Architecture:** Single-page application with built-in EN/ES localization (`src/i18n.tsx`)
+
+## Project Structure
+
+```text
+.
+├── src/               # React + TypeScript components, i18n, config, and promo views
+├── public/            # Static media and assets
+├── index.html         # HTML entry point
+├── tailwind.config.js # Tailwind CSS configuration
+├── tsconfig.json      # TypeScript configuration
+└── vite.config.ts     # Vite configuration
+```
+
+## Environment Variables
+
+Copy `.env.example` to `.env` and configure:
+
+- `VITE_GAME_STATUS`
+- `VITE_PLAY_URL`
+- `VITE_CONTACT_EMAIL`
+
+## Local Development
+
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build -> dist/
-npm run preview
-```
-> Windows PowerShell: if `npm` is blocked by execution policy, use `npm.cmd install` / `npm.cmd run dev`, or run from CMD.
-
-## Configuration
-Copy `.env.example` to `.env.local` (or set them in Vercel → Project → Environment Variables):
-
-| Variable | Default | Description |
-|---|---|---|
-| `VITE_GAME_STATUS` | `early` | `early` = Early Access, `season1` = Season 1 live |
-| `VITE_PLAY_URL` | `https://playani.blockmaker.xyz` | Target of all Play CTAs |
-| `VITE_CONTACT_EMAIL` | `play@blockmaker.xyz` | Footer contact |
-
-Texts live in `src/i18n.tsx`, links in `src/config.ts`, logo in `public/animaker-logo.jpg`.
-
-## Structure
-```
-public/animaker-logo.jpg
-src/App.tsx      # all sections (Navbar, Hero, World, Resources, Ecosystem, CTA, Footer)
-src/i18n.tsx     # EN/ES dictionaries + provider
-src/config.ts    # URLs and game status
-vercel.json
+npm run dev
 ```
 
-## Push to GitHub
-```bash
-git init
-git add .
-git commit -m "AniMaker landing"
-git branch -M main
-git remote add origin https://github.com/<user>/animaker-landing.git
-git push -u origin main
-```
+Additional scripts from `package.json`:
 
-## Deploy on Vercel
-1. vercel.com → **Add New Project** → import the GitHub repo (framework auto-detected: Vite).
-2. Build `npm run build`, output `dist` (already in `vercel.json`). Add env vars if needed.
-3. **Settings → Domains** → add `play.blockmaker.xyz`, then create in your DNS a `CNAME play → cname.vercel-dns.com`.
+- `npm run build` — Type-check (`tsc -b`) and build for production
+- `npm run preview` — Preview the production build locally
 
-Or via CLI: `npm i -g vercel && vercel --prod`.
+## Official Links & Contact
+
+- **Website:** https://play.blockmaker.xyz
+- **Ecosystem Portal:** https://blockmaker.xyz
+- **Contact:** play@blockmaker.xyz
