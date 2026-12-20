@@ -2,6 +2,7 @@
 import { CONFIG } from './config';
 import { useLang } from './i18n';
 import { MatrixTrailHeroPreview } from './MatrixTrailHeroPreview';
+import { PromoVideoView } from './PromoVideoView';
 
 const SECTOR_COLORS = [
   'from-sky-300/40 to-cyan-500/20',
@@ -336,7 +337,11 @@ function Footer({ hideTagline = false, pureBlack = false }: { hideTagline?: bool
 }
 
 export default function App() {
-  if (typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/preview-matrix-trail') {
+  const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
+  if (path === '/promo-video') {
+    return <PromoVideoView />;
+  }
+  if (path === '/preview-matrix-trail') {
     window.history.replaceState(null, '', '/');
   }
 
