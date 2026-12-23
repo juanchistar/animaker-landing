@@ -71,6 +71,7 @@ function Navbar({ pureBlack = false }: { pureBlack?: boolean }) {
         <div className="hidden items-center gap-7 md:flex">
           {!pureBlack && links.map(([h, l]) => <a key={h} href={h} className="nav-link">{l}</a>)}
           <a href={CONFIG.blockmakerUrl} target="_blank" rel="noreferrer" className="nav-link">blockmaker.xyz</a>
+          <a href={CONFIG.appUrl} target="_blank" rel="noreferrer" className="nav-link">app.blockmaker.xyz</a>
         </div>
         <div className="flex items-center gap-3">
           <LangSwitch />
@@ -91,6 +92,7 @@ function Navbar({ pureBlack = false }: { pureBlack?: boolean }) {
         <div className="container-x flex flex-col gap-3 pb-5 md:hidden">
           {!pureBlack && links.map(([h, l]) => <a key={h} href={h} onClick={() => setOpen(false)} className="nav-link w-fit">{l}</a>)}
           <a href={CONFIG.blockmakerUrl} target="_blank" rel="noreferrer" className="nav-link w-fit">blockmaker.xyz</a>
+          <a href={CONFIG.appUrl} target="_blank" rel="noreferrer" className="nav-link w-fit">app.blockmaker.xyz</a>
           {pureBlack ? (
             <div className="flex flex-col items-center gap-1">
               <button type="button" className="btn-primary w-full">{t.nav.play}</button>
@@ -303,11 +305,13 @@ function Footer({ hideTagline = false, pureBlack = false }: { hideTagline?: bool
   const links = pureBlack
     ? [
         ['blockmaker.xyz', CONFIG.blockmakerUrl],
+        ['app.blockmaker.xyz', CONFIG.appUrl],
         ['pay.blockmaker.xyz', CONFIG.paymakerUrl],
       ]
     : [
-        ['playani.blockmaker.xyz', CONFIG.playUrl],
+        ['play.blockmaker.xyz', CONFIG.playUrl],
         ['blockmaker.xyz', CONFIG.blockmakerUrl],
+        ['app.blockmaker.xyz', CONFIG.appUrl],
         ['pay.blockmaker.xyz', CONFIG.paymakerUrl],
       ];
   return (
